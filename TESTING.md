@@ -15,7 +15,7 @@ Work top to bottom. Anything that fails and is not listed in section 6 is a real
 
 ```
 # terminal 1 - the API
-cd e:\absa-project
+cd <repo root>       # first-time setup: see RUNBOOK.md
 .venv\Scripts\activate
 uvicorn api.main:app --reload --port 8000
 
@@ -29,7 +29,8 @@ mlflow ui --backend-store-uri sqlite:///ml/mlflow.db --workers 1
 ```
 
 - [ ] API starts with no traceback
-- [ ] Startup log shows: model ready: distilbert-base-uncased (registry version 4)
+- [ ] Startup log shows: model ready: distilbert-base-uncased (registry version N)
+      N is the latest --register run: 1 on a fresh ml/mlflow.db, +1 per retrain
 - [ ] Startup takes a few seconds - that is the 265 MB checkpoint loading, and it
       should happen ONCE at boot, not on the first request
 - [ ] http://127.0.0.1:8000/docs renders the interactive Swagger page
@@ -56,7 +57,8 @@ Expected noise from MLflow, also not errors:
     avoids it entirely. That is why the command above passes it.
 
 If the model is missing you will get "FileNotFoundError ... Train first". Fix with:
-python ml/src/train.py --class-weights sqrt-inverse --eval-test --register
+python ml/src/train.py --extra-data relabelled --pooling attention --class-weights sqrt-inverse --eval-test --register
+(these flags reproduce the shipped model, test macro-F1 ~0.638; dropping any gives a weaker variant)
 
 Data setup (five files, all checksum-verified and pinned to upstream commits):
 python scripts/download_data.py

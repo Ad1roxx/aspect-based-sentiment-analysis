@@ -93,6 +93,8 @@ the case that matters, and the one macro-F1 averages away — improved far more:
 
 ## Quick start
 
+Full step-by-step setup, expected output and troubleshooting: [`RUNBOOK.md`](RUNBOOK.md).
+
 ### Docker (everything)
 
 ```bash
